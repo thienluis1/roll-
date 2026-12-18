@@ -1,3 +1,5 @@
+import { handleStaticApiFallback } from './static-auth-fallback';
+
 export interface PublicServerConfig {
   aiConfigured: boolean;
   aiProvider: string;
@@ -119,11 +121,15 @@ export interface CollectionPayload {
 
 async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, { credentials: 'include', ...init });
+  if (res.status === 404 && url.startsWith('/api/')) {
+    const handled = await handleStaticApiFallback<T>(url, init);
+    if (handled !== null) return handled;
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const fallbackMsg =
       res.status === 404
-        ? 'Máy chủ API (tài khoản & Quét AI) chưa được kết nối trên bản web tĩnh này.'
+        ? 'Tính năng Quét AI cần máy chủ backend (chưa bật trên bản web tĩnh này).'
         : `Request failed (${res.status})`;
     const err = new Error(data.error || fallbackMsg) as Error & {
       status?: number;
