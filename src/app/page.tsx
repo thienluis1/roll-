@@ -829,47 +829,6 @@ export default function Home() {
           <div className="header-actions">
             <button
               type="button"
-              disabled={spinning || subModeSpinning}
-              onClick={() => switchMode('food')}
-              className={`header-control ${
-                activeMode === 'food'
-                  ? 'border-emerald-400/55 bg-emerald-500/20 text-emerald-100'
-                  : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
-              }`}
-            >
-              <UtensilsCrossed size={15} className="text-emerald-300" aria-hidden="true" />
-              <span>{language === 'vi' ? 'Ăn gì' : 'Food'}</span>
-            </button>
-            <button
-              type="button"
-              disabled={spinning || subModeSpinning}
-              onClick={() => switchMode('hangout')}
-              className={`header-control ${
-                activeMode === 'hangout'
-                  ? 'border-sky-400/60 bg-sky-500/25 text-sky-100'
-                  : 'border-sky-400/30 bg-sky-500/10 text-sky-200 hover:bg-sky-500/20'
-              }`}
-              aria-label={language === 'vi' ? 'Random đi chơi Mậu A' : 'Random hangout spots'}
-            >
-              <Compass size={15} className="text-sky-300" aria-hidden="true" />
-              <span>{language === 'vi' ? 'Đi chơi' : 'Hangout'}</span>
-            </button>
-            <button
-              type="button"
-              disabled={spinning || subModeSpinning}
-              onClick={() => switchMode('tonight')}
-              className={`header-control ${
-                activeMode === 'tonight'
-                  ? 'border-fuchsia-400/60 bg-fuchsia-500/25 text-fuchsia-100'
-                  : 'border-fuchsia-400/30 bg-fuchsia-500/10 text-fuchsia-200 hover:bg-fuchsia-500/20'
-              }`}
-              aria-label={language === 'vi' ? 'Tối nay làm gì & trêu ai' : "Tonight's chaos & memes"}
-            >
-              <Laugh size={15} className="text-fuchsia-300" aria-hidden="true" />
-              <span>{language === 'vi' ? 'Tối nay' : 'Tonight'}</span>
-            </button>
-            <button
-              type="button"
               className="header-control border-amber-400/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
               onClick={() => setMissionsOpen(true)}
               aria-label={language === 'vi' ? 'Nhiệm vụ & Chìa khóa CS:GO' : 'CS:GO Quests & Keys'}
