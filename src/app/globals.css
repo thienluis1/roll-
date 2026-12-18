@@ -3582,3 +3582,50 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+@keyframes dialogPopIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+[data-slot='dialog-content'][data-open] {
+  animation: dialogPopIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes openBtnPulse {
+  0%, 100% {
+    box-shadow: 0 8px 26px rgba(239, 68, 68, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  50% {
+    box-shadow: 0 10px 34px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+}
+
+.open-button:not(:disabled) {
+  animation: openBtnPulse 2.8s ease-in-out infinite;
+}
+
+.food-card.small {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.food-card.small:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.72), 0 0 18px color-mix(in srgb, var(--rarity, #38bdf8) 38%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='dialog-content'][data-open],
+  .open-button:not(:disabled) {
+    animation: none !important;
+  }
+  .food-card.small:hover {
+    transform: none;
+  }
+}

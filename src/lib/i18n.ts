@@ -23,7 +23,7 @@ export const copy = {
     custom: 'Tuỳ chỉnh',
     customSpend: 'Mức chi tuỳ chỉnh (nghìn đồng)',
     thousandPerMeal: 'nghìn / bữa',
-    spendError: 'Nhập từ 30 đến 180 nghìn.',
+    spendError: 'Nhập từ 5 đến 180 nghìn.',
     poolAverage: 'Trung bình nhóm món hiện tại:',
     perMeal: '/ bữa',
     vegetarianOnly: 'Chỉ ăn chay',
@@ -106,7 +106,7 @@ export const copy = {
     custom: 'Custom',
     customSpend: 'Custom spend (thousand VND)',
     thousandPerMeal: 'k VND / meal',
-    spendError: 'Enter 30–180 thousand VND.',
+    spendError: 'Enter 5–180 thousand VND.',
     poolAverage: 'Current pool average:',
     perMeal: '/ meal',
     vegetarianOnly: 'Vegetarian only',
@@ -316,6 +316,9 @@ const englishNames: Record<number, string> = {
   145: 'Chu Thang fried sausage',
   146: 'Chu Thang iced lemon tea',
   147: 'Chu Thang street-food platter',
+  148: 'Bac Hang 10k street snacks',
+  149: 'Bac Hang sticky rice with pork',
+  150: 'Bac Hang 30k full meal',
 };
 
 export function foodName(food: Food, language: Language) {

@@ -252,14 +252,14 @@ export default function Home() {
     if (saved && typeof saved === 'object') {
       if (
         typeof saved.budget === 'string' &&
-        ['35', '50', '75', '100', '150', 'custom'].includes(saved.budget)
+        ['10', '35', '50', '75', '100', '150', 'custom'].includes(saved.budget)
       ) {
         setBudget(saved.budget);
       }
       if (
         typeof saved.custom === 'string' &&
         Number.isInteger(Number(saved.custom)) &&
-        Number(saved.custom) >= 30 &&
+        Number(saved.custom) >= 5 &&
         Number(saved.custom) <= 180
       ) {
         setCustom(saved.custom);
@@ -289,7 +289,7 @@ export default function Home() {
   }, [preferencesReady, budget, custom, veg, mauAOnly, capMax, sound, tasteProfile, language]);
 
   const target = budget === 'custom' ? Number(custom) : Number(budget);
-  const validTarget = Number.isInteger(target) && target >= 30 && target <= 180;
+  const validTarget = Number.isInteger(target) && target >= 5 && target <= 180;
   const population = useMemo(() => personalFoods(preferences.profile), [preferences.profile]);
 
   useEffect(() => {
@@ -1196,7 +1196,7 @@ export default function Home() {
                     </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
-                    {['35', '50', '75', '100', '150'].map((v) => (
+                    {['10', '35', '50', '75', '100', '150'].map((v) => (
                       <SelectItem key={v} value={v}>
                         <Coins size={14} className="text-amber-300" aria-hidden="true" />
                         <span>{priceLabel(v, language)}</span>
@@ -1215,7 +1215,7 @@ export default function Home() {
                       aria-invalid={!validTarget}
                       type="number"
                       inputMode="numeric"
-                      min="30"
+                      min="5"
                       max="180"
                       step="1"
                       value={custom}

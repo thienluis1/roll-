@@ -20,7 +20,7 @@ try {
   const { foods } = req(join(out, 'foods.js'));
 
   test('all Mau A & An Thinh places remain unverified with specific sources and omitted empty fields', () => {
-    assert.equal(api.mauAPlaces.length, 31);
+    assert.equal(api.mauAPlaces.length, 32);
     const validSources = new Set(api.placeSources.map((s) => s.code));
     for (const src of api.placeSources) {
       assert.ok(new URL(src.url).pathname.length > 1, `Expected specific article URL, got ${src.url}`);
@@ -84,6 +84,10 @@ try {
       api.findPlacesForDish('Đồ ăn Chú Thắng').map((p) => p.id),
       ['quan-chu-thang'],
     );
+    assert.deepEqual(
+      api.findPlacesForDish('Đồ ăn Bác Hằng').map((p) => p.id),
+      ['quan-bac-hang'],
+    );
 
     // Must not guess that a rice eatery ("cơm") sells every rice dish
     assert.deepEqual(api.findPlacesForDish('Cơm tấm'), []);
@@ -99,7 +103,7 @@ try {
 
     // Verify Mau A foods catalog coverage
     const mauAFoods = foods.filter((f) => api.hasPlaceForDish(f.name));
-    assert.equal(mauAFoods.length, 23);
+    assert.equal(mauAFoods.length, 26);
   });
 
   test('Google Maps and tel URLs follow accurate query formatting', () => {

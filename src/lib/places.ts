@@ -368,6 +368,18 @@ export const mauAPlaces: Place[] = [
     source: 'E',
     verified: false,
   },
+  {
+    id: 'quan-bac-hang',
+    name: 'Quán Bác Hằng',
+    area: 'Mậu A',
+    street: '21.873014, 104.699318 (Mậu A)',
+    coordinates: '21.87301400074608, 104.69931771183744',
+    hoursLabel: 'Đồ ăn 10k–30k',
+    hoursLabelEn: 'Dishes 10k–30k',
+    dishes: ['đồ ăn vặt bác hằng', 'xôi thịt bác hằng', 'đồ ăn bác hằng'],
+    source: 'E',
+    verified: false,
+  },
 ];
 
 export function normalizeDishName(value: string): string {

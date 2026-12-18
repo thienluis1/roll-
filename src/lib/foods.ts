@@ -1068,7 +1068,7 @@ export const foods:Food[]=[
 },
 {
   "name": "Kem Cô Khuyên",
-  "price": 25,
+  "price": 5,
   "sub": "Kem tươi mát lạnh • Đồ ăn chiều · Cô Khuyên",
   "quip": "Tráng miệng mát rượi cho buổi chiều nắng.",
   "image": 143,
@@ -1112,6 +1112,33 @@ export const foods:Food[]=[
   "quip": "Đủ món chiên rán nóng hổi phục vụ từ sáng đến tối.",
   "image": 147,
   "art": "dishes/do-an-chu-thang.jpg",
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Đồ ăn vặt Bác Hằng",
+  "price": 10,
+  "sub": "Ăn vặt 10k • Quán Bác Hằng",
+  "quip": "Nhẹ ví 10k vẫn có đĩa đồ ăn vặt giòn rụm tại Quán Bác Hằng.",
+  "image": 148,
+  "art": "dishes/do-an-vat-bac-hang.jpg",
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Xôi thịt Bác Hằng",
+  "price": 15,
+  "sub": "Xôi thịt nóng • Quán Bác Hằng",
+  "quip": "Xôi dẻo thơm hành phi thịt kho đậm vị chỉ 15k.",
+  "image": 149,
+  "art": "dishes/xoi-thit-bac-hang.jpg",
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Đồ ăn Bác Hằng",
+  "price": 30,
+  "sub": "Suất đầy đủ 10k–30k • Quán Bác Hằng",
+  "quip": "Đồ ăn Bác Hằng đa dạng từ 10k đến 30k, no nê tiết kiệm.",
+  "image": 150,
+  "art": "dishes/do-an-bac-hang.jpg",
   "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
 }
 ].map((food): Food => ({ ...food, mealTimes: food.mealTimes as MealTime[] | undefined, rarity: priceRarity(food.price) }));
