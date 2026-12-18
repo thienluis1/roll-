@@ -26,13 +26,12 @@ export const TONIGHT_CATEGORIES: Array<{
 ];
 
 export const DEFAULT_PRANK_TARGETS: string[] = [
-  'Thenmenly',
-  'Tăng Đơ',
-  'Tâm Đơ',
-  'Thức Đơ',
+  'Khang',
+  'Tú',
+  'Tuấn',
+  'Dũng',
+  'Thiên',
   'Crush / Gái xinh Mậu A',
-  'Đứa rep tin nhắn chậm nhất',
-  'Đứa hay hủy kèo nhất hội',
   'Cả nhóm cùng gánh',
 ];
 
@@ -47,7 +46,7 @@ export const TONIGHT_MEME_DARES: TonightMemeDare[] = [
     titleEn: 'Send a cheesy pickup line then disappear for 5 mins',
     detailVi: 'Nhắn: "Em ơi ở Mậu A có bán trà chanh 10k, còn tim em bán bao nhiêu để anh chuyển khoản?" — gửi xong tắt mạng ngồi run.',
     detailEn: 'Send an ultra-cheesy Mau A lemon tea pickup line and let the squad watch the reply.',
-    memeQuoteVi: '“Không dính thì bảo điện thoại bị thằng Tăng Đơ mượn.”',
+    memeQuoteVi: '“Không dính thì bảo điện thoại bị thằng Khang với thằng Tú mượn.”',
     memeQuoteEn: '“If rejected, blame the squad for stealing your phone.”',
   },
   {
@@ -123,7 +122,7 @@ export const TONIGHT_MEME_DARES: TonightMemeDare[] = [
     accent: '#f59e0b',
     titleVi: 'Gọi điện bảo "Đang đứng trước cổng rồi ra ngay!"',
     titleEn: 'Call target saying "Outside your gate, come out now!"',
-    detailVi: 'Gọi với giọng cực kỳ gấp gáp để mục tiêu chạy vội ra cổng, xong bảo: "Định hỏi tối nay ăn gì thôi!"',
+    detailVi: 'Gọi điện cho Tuấn hoặc Dũng với giọng cực gấp gáp để chạy vội ra cổng, xong bảo: "Định hỏi tối nay ăn gì thôi!"',
     detailEn: 'Sound super urgent until they walk out, then calmly ask what is for dinner.',
     memeQuoteVi: '“Tim đập 180 nhịp/phút chỉ để hỏi một câu vô tri.”',
     memeQuoteEn: '“Maximum panic for a completely harmless question.”',
@@ -199,7 +198,7 @@ export const TONIGHT_MEME_DARES: TonightMemeDare[] = [
     chaosLevel: 4,
     tag: 'CA SĨ BẤT ĐẮC DĨ',
     accent: '#c084fc',
-    titleVi: 'Hát chay 1 đoạn remix cực sung ở nhà Thức Đơ / Tăng Đơ',
+    titleVi: 'Hát chay 1 đoạn remix cực sung trước mặt Khang, Tú, Tuấn, Dũng, Thiên',
     titleEn: 'Sing a dramatic acapella chorus with zero backing track',
     detailVi: 'Hát thật nhập tâm không cần nhạc nền, cả nhóm ngồi vỗ tay như ban giám khảo The Voice.',
     detailEn: 'Deliver an emotional chorus while the squad judges like talent show hosts.',
@@ -247,7 +246,7 @@ export const TONIGHT_MEME_DARES: TonightMemeDare[] = [
   },
 ];
 
-const TARGETS_STORAGE_KEY = 'truanayangi.prankTargets.v1';
+const TARGETS_STORAGE_KEY = 'truanayangi.prankTargets.v2';
 
 export function loadPrankTargets(): string[] {
   try {

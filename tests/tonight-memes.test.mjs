@@ -35,6 +35,15 @@ try {
     }
   });
 
+  test('default prank targets include all 5 squad members: Khang, Tú, Tuấn, Dũng, Thiên', () => {
+    for (const member of ['Khang', 'Tú', 'Tuấn', 'Dũng', 'Thiên']) {
+      assert.ok(
+        tm.DEFAULT_PRANK_TARGETS.includes(member),
+        `Expected squad member "${member}" in DEFAULT_PRANK_TARGETS`,
+      );
+    }
+  });
+
   test('1B Gold Mystery special meme dish exists at rarity 4 with valid SVG artwork', () => {
     const mystery = foods.find((f) => f.specialMeme);
     assert.ok(mystery, 'Expected specialMeme mystery dish in foods');

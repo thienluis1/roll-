@@ -160,6 +160,8 @@ export default function Home() {
   const [scannerOpen, setScannerOpen] = useState(false);
   const [scanInitialDish, setScanInitialDish] = useState('');
   const [activeCaseId, setActiveCaseId] = useState<CaseId>('all');
+  const [activeMode, setActiveMode] = useState<'food' | 'hangout' | 'tonight'>('food');
+  const [subModeSpinning, setSubModeSpinning] = useState(false);
   const [economy, setEconomy] = useState<CaseEconomyState>(() => createInitialCaseEconomy());
   const economyRef = useRef<CaseEconomyState>(economy);
   economyRef.current = economy;
@@ -211,6 +213,42 @@ export default function Home() {
     const loadedEconomy = loadCaseEconomy();
     economyRef.current = loadedEconomy;
     setEconomy(loadedEconomy);
+    const hash = window.location.hash;
+    if (hash === '#hangout-section') setActiveMode('hangout');
+    else if (hash === '#tonight-section') setActiveMode('tonight');
+  }, []);
+
+  const switchMode = useCallback(
+    (next: 'food' | 'hangout' | 'tonight') => {
+      if (spinning || subModeSpinning) return;
+      setActiveMode(next);
+      try {
+        const nextHash =
+          next === 'hangout' ? '#hangout-section' : next === 'tonight' ? '#tonight-section' : '';
+        window.history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
+      } catch {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [spinning, subModeSpinning],
+  );
+
+  const playCaseSound = useCallback(
+    (
+      name:
+        | 'csgo_ui_crate_open'
+        | 'csgo_ui_crate_item_scroll'
+        | 'item_reveal3_rare'
+        | 'item_reveal4_mythical'
+        | 'item_reveal5_legendary'
+        | 'item_reveal6_ancient',
+    ) => {
+      audio.current?.play(name);
+    },
+    [],
+  );
+
+  const unlockCaseSound = useCallback(() => {
+    audio.current?.unlock();
   }, []);
 
   useEffect(() => {
@@ -761,7 +799,7 @@ export default function Home() {
   };
 
   return (
-    <div className={`site-shell ${spinning ? 'is-spinning-mode' : ''}`}>
+    <div className={`site-shell ${spinning || subModeSpinning ? 'is-spinning-mode' : ''}`}>
       <div className="aurora-bg" aria-hidden="true">
         <div className="aurora-blob aurora-1" />
         <div className="aurora-blob aurora-2" />
@@ -789,22 +827,47 @@ export default function Home() {
             </picture>
           </a>
           <div className="header-actions">
-            <a
-              href="#hangout-section"
-              className="header-control border-sky-400/35 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25"
+            <button
+              type="button"
+              disabled={spinning || subModeSpinning}
+              onClick={() => switchMode('food')}
+              className={`header-control ${
+                activeMode === 'food'
+                  ? 'border-emerald-400/55 bg-emerald-500/20 text-emerald-100'
+                  : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
+              }`}
+            >
+              <UtensilsCrossed size={15} className="text-emerald-300" aria-hidden="true" />
+              <span>{language === 'vi' ? 'Ăn gì' : 'Food'}</span>
+            </button>
+            <button
+              type="button"
+              disabled={spinning || subModeSpinning}
+              onClick={() => switchMode('hangout')}
+              className={`header-control ${
+                activeMode === 'hangout'
+                  ? 'border-sky-400/60 bg-sky-500/25 text-sky-100'
+                  : 'border-sky-400/30 bg-sky-500/10 text-sky-200 hover:bg-sky-500/20'
+              }`}
               aria-label={language === 'vi' ? 'Random đi chơi Mậu A' : 'Random hangout spots'}
             >
               <Compass size={15} className="text-sky-300" aria-hidden="true" />
               <span>{language === 'vi' ? 'Đi chơi' : 'Hangout'}</span>
-            </a>
-            <a
-              href="#tonight-section"
-              className="header-control border-fuchsia-400/35 bg-fuchsia-500/15 text-fuchsia-200 hover:bg-fuchsia-500/25"
+            </button>
+            <button
+              type="button"
+              disabled={spinning || subModeSpinning}
+              onClick={() => switchMode('tonight')}
+              className={`header-control ${
+                activeMode === 'tonight'
+                  ? 'border-fuchsia-400/60 bg-fuchsia-500/25 text-fuchsia-100'
+                  : 'border-fuchsia-400/30 bg-fuchsia-500/10 text-fuchsia-200 hover:bg-fuchsia-500/20'
+              }`}
               aria-label={language === 'vi' ? 'Tối nay làm gì & trêu ai' : "Tonight's chaos & memes"}
             >
               <Laugh size={15} className="text-fuchsia-300" aria-hidden="true" />
               <span>{language === 'vi' ? 'Tối nay' : 'Tonight'}</span>
-            </a>
+            </button>
             <button
               type="button"
               className="header-control border-amber-400/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
@@ -910,6 +973,90 @@ export default function Home() {
           </p>
         )}
 
+        {/* Unified CS:GO Top Mode Menu Bar — Liquid Glass matching main GUI */}
+        <nav
+          aria-label={language === 'vi' ? 'Chọn chế độ quay CS:GO' : 'Choose CS:GO wheel mode'}
+          className="liquid-glass mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/18 bg-slate-950/65 p-2.5"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={spinning || subModeSpinning}
+              onClick={() => switchMode('food')}
+              className={`area-pill inline-flex items-center gap-2 px-4 py-2 text-sm font-bold ${
+                activeMode === 'food' ? 'is-active' : ''
+              }`}
+              style={
+                activeMode === 'food'
+                  ? ({ borderColor: '#34d399', boxShadow: '0 0 14px rgba(52,211,153,0.32)' } as React.CSSProperties)
+                  : undefined
+              }
+            >
+              <UtensilsCrossed size={15} className="text-emerald-300" aria-hidden="true" />
+              <span>{language === 'vi' ? 'Quay Đồ Ăn (CS:GO)' : 'Food Case (CS:GO)'}</span>
+            </button>
+            <button
+              type="button"
+              disabled={spinning || subModeSpinning}
+              onClick={() => switchMode('hangout')}
+              className={`area-pill inline-flex items-center gap-2 px-4 py-2 text-sm font-bold ${
+                activeMode === 'hangout' ? 'is-active' : ''
+              }`}
+              style={
+                activeMode === 'hangout'
+                  ? ({ borderColor: '#38bdf8', boxShadow: '0 0 14px rgba(56,189,248,0.32)' } as React.CSSProperties)
+                  : undefined
+              }
+            >
+              <Compass size={15} className="text-sky-300" aria-hidden="true" />
+              <span>{language === 'vi' ? 'Quay Đi Chơi Mậu A (15 điểm)' : 'Hangout Case (15 spots)'}</span>
+            </button>
+            <button
+              type="button"
+              disabled={spinning || subModeSpinning}
+              onClick={() => switchMode('tonight')}
+              className={`area-pill inline-flex items-center gap-2 px-4 py-2 text-sm font-bold ${
+                activeMode === 'tonight' ? 'is-active' : ''
+              }`}
+              style={
+                activeMode === 'tonight'
+                  ? ({ borderColor: '#e879f9', boxShadow: '0 0 14px rgba(232,121,249,0.32)' } as React.CSSProperties)
+                  : undefined
+              }
+            >
+              <Laugh size={15} className="text-fuchsia-300" aria-hidden="true" />
+              <span>{language === 'vi' ? 'Tối Nay Làm Gì · Trêu Ai' : "Tonight's Chaos & Memes"}</span>
+            </button>
+          </div>
+          <span className="hidden px-2 text-xs font-medium text-slate-300 lg:inline">
+            {language === 'vi'
+              ? 'Giao diện CS:GO đồng bộ · Nhóm Khang, Tú, Tuấn, Dũng, Thiên'
+              : 'Unified CS:GO UI · Squad Khang, Tú, Tuấn, Dũng, Thiên'}
+          </span>
+        </nav>
+
+        {activeMode === 'hangout' && (
+          <HangoutPickerSection
+            language={language}
+            reducedMotion={reducedMotion}
+            onPlaySound={playCaseSound}
+            onUnlockSound={unlockCaseSound}
+            onSpinningChange={setSubModeSpinning}
+          />
+        )}
+
+        {activeMode === 'tonight' && (
+          <TonightChaosSection
+            language={language}
+            reducedMotion={reducedMotion}
+            onPlaySound={playCaseSound}
+            onUnlockSound={unlockCaseSound}
+            onSpinningChange={setSubModeSpinning}
+          />
+        )}
+
+        {activeMode === 'food' && (
+        <>
         <div className="intro" ref={heroRef} onPointerMove={handleHeroPointerMove}>
           <div className="hero-bg-icons" aria-hidden="true">
             <UtensilsCrossed size={54} className="hero-bg-icon icon-a" />
@@ -1381,6 +1528,51 @@ export default function Home() {
           </div>
         </div>
 
+        <PlacesSection
+          language={language}
+          placeArea={placeArea}
+          onSelectArea={setPlaceArea}
+          onPlaceInteract={() => updateEconomy((prev) => advanceQuest(prev, 'places'))}
+        />
+
+        <section className="inventory" aria-labelledby="inventory-heading">
+          <div className="section-heading">
+            <div className="inventory-title-row">
+              <h2 id="inventory-heading">
+                <Utensils size={20} className="text-amber-300" aria-hidden="true" />
+                <span>{t.items}</span>
+                <span className="section-count">
+                  {eligible.length} {t.dishCountSuffix}
+                </span>
+              </h2>
+              <PreferencesPanel
+                preferences={preferences}
+                language={language}
+                disabled={spinning}
+                variant="inventory"
+              />
+            </div>
+            <div
+              className="rarity-legend"
+              aria-label={language === 'vi' ? 'Mức giá theo màu vạch' : 'Price tier bar legend'}
+            >
+              {t.tiers.map((tier, i) => {
+                const LIcon = TIER_ICONS[i];
+                return (
+                  <span key={tier}>
+                    <LIcon size={12} color={TIER_COLORS[i]} aria-hidden="true" />
+                    <i style={{ background: TIER_COLORS[i] }} />
+                    {tier}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+          <div className="inventory-grid">{inventoryCards}</div>
+        </section>
+        </>
+        )}
+
         <WinnerDialog
           open={revealed}
           onOpenChange={setRevealed}
@@ -1457,17 +1649,6 @@ export default function Home() {
           onClose={() => setPreviewFood(null)}
         />
 
-        <HangoutPickerSection language={language} reducedMotion={reducedMotion} />
-
-        <TonightChaosSection language={language} />
-
-        <PlacesSection
-          language={language}
-          placeArea={placeArea}
-          onSelectArea={setPlaceArea}
-          onPlaceInteract={() => updateEconomy((prev) => advanceQuest(prev, 'places'))}
-        />
-
         <CsgoMissionsDialog
           open={missionsOpen}
           onOpenChange={setMissionsOpen}
@@ -1491,42 +1672,6 @@ export default function Home() {
             updateEconomy((prev) => ({ ...prev, quests: createDailyQuests() }))
           }
         />
-
-        <section className="inventory" aria-labelledby="inventory-heading">
-          <div className="section-heading">
-            <div className="inventory-title-row">
-              <h2 id="inventory-heading">
-                <Utensils size={20} className="text-amber-300" aria-hidden="true" />
-                <span>{t.items}</span>
-                <span className="section-count">
-                  {eligible.length} {t.dishCountSuffix}
-                </span>
-              </h2>
-              <PreferencesPanel
-                preferences={preferences}
-                language={language}
-                disabled={spinning}
-                variant="inventory"
-              />
-            </div>
-            <div
-              className="rarity-legend"
-              aria-label={language === 'vi' ? 'Mức giá theo màu vạch' : 'Price tier bar legend'}
-            >
-              {t.tiers.map((tier, i) => {
-                const LIcon = TIER_ICONS[i];
-                return (
-                  <span key={tier}>
-                    <LIcon size={12} color={TIER_COLORS[i]} aria-hidden="true" />
-                    <i style={{ background: TIER_COLORS[i] }} />
-                    {tier}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-          <div className="inventory-grid">{inventoryCards}</div>
-        </section>
       </main>
 
       <footer className="site-footer">
