@@ -20,11 +20,23 @@ try {
   const tm = req(path.join(out, 'tonight-memes.js'));
   const { foods } = req(path.join(out, 'foods.js'));
 
-  test('tonight meme catalog covers flirt, prank, and meme categories with non-repeating combo picker', () => {
-    assert.ok(tm.TONIGHT_MEME_DARES.length >= 16);
-    for (const cat of ['flirt', 'prank', 'meme']) {
-      assert.ok(tm.TONIGHT_MEME_DARES.filter((d) => d.category === cat).length >= 4);
+  test('tonight catalog has 35+ dares across all 5 categories with valid neon SVGs, penalties, timers & non-repeating picker', () => {
+    assert.ok(tm.TONIGHT_MEME_DARES.length >= 35, `Expected >= 35 dares, got ${tm.TONIGHT_MEME_DARES.length}`);
+    for (const cat of ['flirt', 'phone', 'prank', 'raid', 'bet']) {
+      assert.ok(
+        tm.TONIGHT_MEME_DARES.filter((d) => d.category === cat).length >= 7,
+        `Expected >= 7 dares in category "${cat}"`,
+      );
     }
+    const seenIds = new Set();
+    for (const dare of tm.TONIGHT_MEME_DARES) {
+      assert.ok(!seenIds.has(dare.id), `Duplicate dare id: ${dare.id}`);
+      seenIds.add(dare.id);
+      assert.ok(dare.penaltyVi && dare.penaltyVi.length > 5, `Missing penalty on ${dare.id}`);
+      assert.ok(dare.timerSec >= 20, `Invalid timerSec on ${dare.id}`);
+      assert.ok(fs.existsSync(path.resolve('public', dare.art)), `Missing artwork file: public/${dare.art}`);
+    }
+
     const first = tm.TONIGHT_MEME_DARES[0];
     const firstTarget = tm.DEFAULT_PRANK_TARGETS[0];
     for (let i = 0; i < 30; i++) {
@@ -42,6 +54,25 @@ try {
         `Expected squad member "${member}" in DEFAULT_PRANK_TARGETS`,
       );
     }
+  });
+
+  test('custom dare creation and squad scoreboard verdict recording work cleanly', () => {
+    const custom = tm.createCustomDare({
+      title: 'Khang hát điệp khúc Remix 15s',
+      penalty: 'Bao cả hội trà chanh 10k',
+      category: 'prank',
+      chaosLevel: 5,
+    });
+    assert.equal(custom.custom, true);
+    assert.equal(custom.chaosLevel, 5);
+    assert.ok(fs.existsSync(path.resolve('public', custom.art)));
+
+    let board = {};
+    board = tm.recordVerdict(board, 'Khang', 'done');
+    board = tm.recordVerdict(board, 'Khang', 'done');
+    board = tm.recordVerdict(board, 'Tú', 'chicken');
+    assert.deepEqual(board['Khang'], { done: 2, chicken: 0 });
+    assert.deepEqual(board['Tú'], { done: 0, chicken: 1 });
   });
 
   test('1B Gold Mystery special meme dish exists at rarity 4 with valid SVG artwork', () => {

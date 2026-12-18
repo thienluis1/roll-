@@ -984,7 +984,7 @@ export default function Home() {
               }
             >
               <Laugh size={15} className="text-fuchsia-300" aria-hidden="true" />
-              <span>{language === 'vi' ? 'Tối Nay Làm Gì · Trêu Ai' : "Tonight's Chaos & Memes"}</span>
+              <span>{language === 'vi' ? 'Tối Nay Làm Gì · Trêu Ai (36 kèo)' : "Tonight's Chaos (36 dares)"}</span>
             </button>
           </div>
           <span className="hidden px-2 text-xs font-medium text-slate-300 lg:inline">

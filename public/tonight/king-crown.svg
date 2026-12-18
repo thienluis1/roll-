@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="74%">
+      <stop offset="0%" stop-color="#6b4408"/>
+      <stop offset="48%" stop-color="#241505"/>
+      <stop offset="100%" stop-color="#090603"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldMain" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="28%" stop-color="#fde047"/>
+      <stop offset="68%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="diamond" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#050300" flood-opacity="0.85"/>
+    </filter>
+    <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <circle cx="320" cy="300" r="275" fill="url(#glow)"/>
+  <!-- Legendary CS:GO Gold Sunburst -->
+  <g opacity="0.18" fill="#fef08a">
+    <polygon points="320,300 280,0 360,0"/>
+    <polygon points="320,300 540,0 640,90"/>
+    <polygon points="320,300 640,260 640,340"/>
+    <polygon points="320,300 640,510 540,640"/>
+    <polygon points="320,300 280,640 360,640"/>
+    <polygon points="320,300 0,510 100,640"/>
+    <polygon points="320,300 0,260 0,340"/>
+    <polygon points="320,300 0,90 100,0"/>
+  </g>
+  <circle cx="320" cy="308" r="228" stroke="#fde047" stroke-opacity="0.42" stroke-width="3.5" stroke-dasharray="18 10"/>
+  <!-- Shield Crest -->
+  <g filter="url(#shadow)">
+    <path d="M168 186 L320 132 L472 186 L454 366 C446 442 384 498 320 524 C256 498 194 442 186 366 Z" fill="#1c1104" stroke="url(#goldMain)" stroke-width="9"/>
+    <!-- Royal Crown on Top -->
+    <path d="M188 214 L164 114 L256 170 L320 76 L384 170 L476 114 L452 214 Z" fill="url(#goldMain)" stroke="#fffbeb" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Diamond Gem center -->
+    <g filter="url(#bloom)">
+      <polygon points="320,248 398,326 320,428 242,326" fill="url(#diamond)" stroke="#ffffff" stroke-width="4"/>
+      <polygon points="320,248 358,326 320,428 282,326" fill="#ffffff" opacity="0.28"/>
+    </g>
+  </g>
+  <!-- Legendary Stars -->
+  <g fill="#fef08a" filter="url(#bloom)">
+    <path d="M112 246 l8 20 l20 8 l-20 8 l-8 20 l-8-20 l-20-8 l20-8 z"/>
+    <path d="M528 246 l8 20 l20 8 l-20 8 l-8 20 l-8-20 l-20-8 l20-8 z"/>
+    <path d="M320 546 l6 15 l15 6 l-15 6 l-6 15 l-6-15 l-15-6 l15-6 z"/>
+  </g>
+</svg>

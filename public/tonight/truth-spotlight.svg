@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="34%" r="74%">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="50%" stop-color="#180d36"/>
+      <stop offset="100%" stop-color="#060410"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/>
+      <stop offset="58%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="eyeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#04020a" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <!-- Overhead Interrogation Spotlight Cone -->
+  <polygon points="320,38 78,610 562,610" fill="url(#beam)"/>
+  <ellipse cx="320" cy="48" rx="76" ry="18" fill="#fef08a" filter="url(#glow)"/>
+  <!-- Polygraph / Lie detector pulse line -->
+  <g filter="url(#glow)">
+    <polyline points="20,486 142,486 184,424 222,538 264,376 306,554 348,402 388,518 426,456 468,486 620,486" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- All-Seeing Truth Eye Emblem -->
+  <g filter="url(#shadow)">
+    <path d="M98 286 C158 184 238 152 320 152 C402 152 482 184 542 286 C482 388 402 420 320 420 C238 420 158 388 98 286 Z" fill="#0f172a" stroke="#e879f9" stroke-width="6"/>
+    <circle cx="320" cy="286" r="96" fill="url(#eyeGrad)" stroke="#fef08a" stroke-width="5"/>
+    <circle cx="320" cy="286" r="46" fill="#090414"/>
+    <circle cx="294" cy="260" r="18" fill="#ffffff" opacity="0.85"/>
+    <circle cx="348" cy="306" r="8" fill="#bae6fd" opacity="0.75"/>
+  </g>
+  <!-- Top secret stamp sparks -->
+  <g fill="#fde047">
+    <path d="M114 148 l6 16 l16 6 l-16 6 l-6 16 l-6-16 l-16-6 l16-6 z"/>
+    <path d="M524 144 l6 16 l16 6 l-16 6 l-6 16 l-6-16 l-16-6 l16-6 z" fill="#f472b6"/>
+  </g>
+</svg>
