@@ -1159,5 +1159,64 @@ export const foods:Food[]=[
   "image": 152,
   "art": "dishes/banh-mi-pate-bac-hang.jpg",
   "mealTimes": ["morning"]
+},
+{
+  "name": "Milo dầm Chú Thắng",
+  "price": 10,
+  "sub": "Milo dầm đá • Toàn thời gian · Chú Thắng",
+  "quip": "Milo dầm béo ngậy giòn tan, mát lạnh giải nhiệt cả ngày.",
+  "image": 153,
+  "art": "dishes/milo-dam-chu-thang.svg",
+  "veg": true,
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Nhân trần Chú Thắng",
+  "price": 5,
+  "sub": "Trà nhân trần 5k • Toàn thời gian · Chú Thắng",
+  "quip": "Thanh mát giải nhiệt chỉ 5k một cốc, bán cả ngày.",
+  "image": 154,
+  "art": "dishes/nhan-tran-chu-thang.jpg",
+  "veg": true,
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Lạp xưởng Chú Thắng",
+  "price": 13,
+  "sub": "Lạp xưởng nướng • Toàn thời gian · Chú Thắng",
+  "quip": "Lạp xưởng nướng thơm phức đậm vị chỉ 13k một xiên.",
+  "image": 155,
+  "art": "dishes/lap-xuong-chu-thang.svg",
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Rong biển Chú Thắng",
+  "price": 5,
+  "sub": "Rong biển ăn vặt 5k • Toàn thời gian · Chú Thắng",
+  "quip": "Giòn rụm mặn ngọt chỉ 5k, nhâm nhi vui miệng.",
+  "image": 156,
+  "art": "dishes/rong-bien-chu-thang.svg",
+  "veg": true,
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Milo nóng Chú Thắng",
+  "price": 10,
+  "sub": "Milo nóng ấm • Toàn thời gian · Chú Thắng",
+  "quip": "Ly Milo nóng thơm lừng nạp năng lượng từ sáng tới tối.",
+  "image": 157,
+  "art": "dishes/milo-nong-chu-thang.svg",
+  "veg": true,
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Trà đào Chú Thắng",
+  "price": 10,
+  "sub": "Trà đào miếng 10k • Toàn thời gian · Chú Thắng",
+  "quip": "Chua ngọt thanh mát kèm miếng đào giòn sần sật.",
+  "image": 158,
+  "art": "dishes/tra-dao-chu-thang.jpg",
+  "veg": true,
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
 }
 ].map((food): Food => ({ ...food, mealTimes: food.mealTimes as MealTime[] | undefined, rarity: priceRarity(food.price) }));

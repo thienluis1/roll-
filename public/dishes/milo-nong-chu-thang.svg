@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#312018"/>
+      <stop offset="100%" stop-color="#0b0d14"/>
+    </radialGradient>
+    <linearGradient id="mug" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <ellipse cx="310" cy="520" rx="175" ry="34" fill="#000" opacity="0.55"/>
+  <path d="M435 280 C515 280 515 415 425 415" fill="none" stroke="#334155" stroke-width="26" stroke-linecap="round"/>
+  <path d="M180 240 L440 240 L422 465 Q416 508 310 508 Q204 508 198 465 Z" fill="url(#mug)" stroke="#64748b" stroke-opacity="0.45" stroke-width="5"/>
+  <ellipse cx="310" cy="240" rx="130" ry="36" fill="#4e2914" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="4"/>
+  <ellipse cx="310" cy="242" rx="112" ry="26" fill="#6d3b1e"/>
+  <ellipse cx="285" cy="238" rx="46" ry="12" fill="#d6b28f" opacity="0.45"/>
+  <path d="M250 185 Q235 145 258 110 M310 175 Q295 130 320 92 M368 188 Q352 145 376 112" stroke="#e2e8f0" stroke-opacity="0.38" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
