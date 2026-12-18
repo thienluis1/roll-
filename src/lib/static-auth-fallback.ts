@@ -3,7 +3,7 @@ import type { CollectionPayload, SubmissionRecord, UserAccount } from './api-cli
 const ACCOUNTS_KEY = 'truanayangi.staticAccounts.v1';
 const SESSION_KEY = 'truanayangi.staticSession.v1';
 // SHA-256("truanayangi-static:taolathen132")
-const ADMIN_PASS_HASH = '45d44fb898971a9cf775e6ef799e0f5f7276516d0c7e5d2d7933bf63d6cb49f8';
+const ADMIN_PASS_HASH = '8188bd610e90db4141a2f54a0289899f4594accc957c80a9f2f4766563ab3a8a';
 
 type StoredStaticUser = {
   id: string;
@@ -88,8 +88,12 @@ function loadUsers(): StoredStaticUser[] {
     const raw = localStorage.getItem(ACCOUNTS_KEY);
     const list: StoredStaticUser[] = raw ? JSON.parse(raw) : [];
     const safe = Array.isArray(list) ? list : [];
-    if (!safe.some((u) => u.username === 'admin')) {
+    const idx = safe.findIndex((u) => u.username === 'admin');
+    if (idx < 0) {
       safe.unshift(defaultAdmin());
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(safe));
+    } else if (safe[idx].passwordHash !== ADMIN_PASS_HASH) {
+      safe[idx].passwordHash = ADMIN_PASS_HASH;
       localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(safe));
     }
     return safe;
