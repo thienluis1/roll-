@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f3d3e"/><stop offset="100%" stop-color="#061218"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <circle cx="480" cy="140" r="56" fill="#fde047" opacity="0.85"/>
+  <path d="M0 370 Q160 250 360 340 T640 310 L640 640 L0 640 Z" fill="#15803d"/>
+  <path d="M0 430 Q210 330 420 420 T640 400 L640 640 L0 640 Z" fill="#166534"/>
+  <path d="M0 500 Q320 445 640 500 L640 640 L0 640 Z" fill="#052e16"/>
+  <text x="320" y="572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#bbf7d0">AN THỊNH · ĐỒI CHÈ</text>
+</svg>

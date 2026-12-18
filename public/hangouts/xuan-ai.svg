@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs><radialGradient id="g" cx="50%" cy="42%" r="70%"><stop offset="0%" stop-color="#431407"/><stop offset="100%" stop-color="#0b0d14"/></radialGradient></defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <!-- Coffee cup -->
+  <path d="M430 285 C500 285 500 395 420 395" fill="none" stroke="#f59e0b" stroke-width="22" stroke-linecap="round"/>
+  <path d="M200 250 L435 250 L416 440 Q410 475 318 475 Q225 475 219 440 Z" fill="#78350f" stroke="#fcd34d" stroke-width="5"/>
+  <ellipse cx="318" cy="250" rx="118" ry="30" fill="#451a03" stroke="#fcd34d" stroke-width="4"/>
+  <path d="M270 200 Q255 160 280 128 M325 190 Q310 148 336 115 M378 202 Q364 162 388 132" stroke="#fde68a" stroke-opacity="0.55" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <text x="320" y="565" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#fde68a">CÀ PHÊ XÃ XUÂN ÁI</text>
+</svg>

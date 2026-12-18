@@ -6,6 +6,7 @@ import {
   Camera,
   ChefHat,
   Coins,
+  Compass,
   Dices,
   EyeOff,
   Flame,
@@ -33,6 +34,7 @@ import { AuthDialog } from '@/components/auth-dialog';
 import { FoodCard, FoodThumb, TIER_COLORS } from '@/components/food-media';
 import { FoodScannerDialog } from '@/components/food-scanner-dialog';
 import { PlacesSection } from '@/components/places-section';
+import { HangoutPickerSection } from '@/components/hangout-picker';
 import { CsgoMissionsDialog } from '@/components/csgo-missions-dialog';
 import { PreferencesPanel } from '@/components/preferences-panel';
 import { FoodPreviewDialog, TIER_ICONS, WinnerDialog } from '@/components/result-dialogs';
@@ -765,6 +767,14 @@ export default function Home() {
             </picture>
           </a>
           <div className="header-actions">
+            <a
+              href="#hangout-section"
+              className="header-control border-sky-400/35 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25"
+              aria-label={language === 'vi' ? 'Random đi chơi Mậu A' : 'Random hangout spots'}
+            >
+              <Compass size={15} className="text-sky-300" aria-hidden="true" />
+              <span>{language === 'vi' ? 'Đi chơi' : 'Hangout'}</span>
+            </a>
             <button
               type="button"
               className="header-control border-amber-400/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
@@ -1416,6 +1426,8 @@ export default function Home() {
           language={language}
           onClose={() => setPreviewFood(null)}
         />
+
+        <HangoutPickerSection language={language} reducedMotion={reducedMotion} />
 
         <PlacesSection
           language={language}

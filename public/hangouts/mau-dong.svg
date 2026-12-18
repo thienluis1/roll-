@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#0f3d56"/><stop offset="100%" stop-color="#081420"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <circle cx="195" cy="175" r="52" fill="#e0f2fe" opacity="0.88"/>
+  <path d="M0 365 Q180 275 360 355 T640 340 L640 420 L0 420 Z" fill="#0f766e"/>
+  <rect x="0" y="405" width="640" height="235" fill="#0369a1" opacity="0.8"/>
+  <path d="M80 465 H560 M140 505 H500" stroke="#bae6fd" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round"/>
+  <text x="320" y="575" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#e0f2fe">HỒ &amp; ĐỒI MẬU ĐÔNG</text>
+</svg>

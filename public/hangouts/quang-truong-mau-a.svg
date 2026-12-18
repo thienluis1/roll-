@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <circle cx="320" cy="180" r="90" fill="#38bdf8" opacity="0.16"/>
+  <rect x="0" y="420" width="640" height="220" fill="#111827"/>
+  <!-- Fountain -->
+  <ellipse cx="320" cy="445" rx="165" ry="38" fill="#0284c7" stroke="#7dd3fc" stroke-width="5"/>
+  <path d="M320 420 Q280 320 220 390 M320 420 Q360 320 420 390 M320 420 L320 285" stroke="#bae6fd" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Park Lamp Posts & Trees -->
+  <g stroke="#fbbf24" stroke-width="4"><line x1="115" y1="420" x2="115" y2="235"/><circle cx="115" cy="225" r="14" fill="#fef08a"/><line x1="525" y1="420" x2="525" y2="235"/><circle cx="525" cy="225" r="14" fill="#fef08a"/></g>
+  <text x="320" y="555" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#e0f2fe">QUẢNG TRƯỜNG MẬU A</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#31102f"/><stop offset="55%" stop-color="#9a3412"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#sun)"/>
+  <circle cx="320" cy="310" r="88" fill="#fb923c" opacity="0.88"/>
+  <rect x="0" y="380" width="640" height="260" fill="#0f172a"/>
+  <path d="M0 440 Q160 425 320 440 T640 440" stroke="#fb923c" stroke-opacity="0.45" stroke-width="6" fill="none"/>
+  <path d="M0 495 Q160 480 320 495 T640 495" stroke="#fde047" stroke-opacity="0.3" stroke-width="5" fill="none"/>
+  <!-- Bridge Arch -->
+  <path d="M20 385 L620 385" stroke="#e2e8f0" stroke-width="14"/>
+  <path d="M60 385 Q190 245 320 385 Q450 245 580 385" fill="none" stroke="#fde68a" stroke-width="9"/>
+  <g stroke="#cbd5e1" stroke-width="4"><line x1="190" y1="315" x2="190" y2="385"/><line x1="450" y1="315" x2="450" y2="385"/></g>
+  <text x="320" y="568" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#fed7aa">CẦU MẬU A · SÔNG HỒNG</text>
+</svg>

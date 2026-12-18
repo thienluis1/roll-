@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs><radialGradient id="g" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#581c1c"/><stop offset="60%" stop-color="#22101a"/><stop offset="100%" stop-color="#090a12"/></radialGradient></defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <circle cx="320" cy="215" r="115" fill="#f59e0b" opacity="0.18"/>
+  <!-- Curved Vietnamese Temple Roofs -->
+  <path d="M120 260 Q320 185 520 260 Q480 280 160 280 Z" fill="#b91c1c" stroke="#fcd34d" stroke-width="5"/>
+  <path d="M85 340 Q320 260 555 340 Q510 365 130 365 Z" fill="#991b1b" stroke="#fcd34d" stroke-width="5"/>
+  <rect x="175" y="365" width="290" height="125" fill="#450a0a" stroke="#f59e0b" stroke-width="4"/>
+  <g stroke="#fcd34d" stroke-width="8"><line x1="215" y1="365" x2="215" y2="490"/><line x1="320" y1="365" x2="320" y2="490"/><line x1="425" y1="365" x2="425" y2="490"/></g>
+  <text x="320" y="562" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#fde68a">ĐỀN ĐÔNG CUÔNG</text>
+</svg>

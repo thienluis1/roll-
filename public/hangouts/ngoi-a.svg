@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#07131f"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <polygon points="0,420 190,190 380,420" fill="#065f46"/>
+  <polygon points="220,430 440,170 640,430" fill="#047857"/>
+  <!-- Stream -->
+  <path d="M295 415 Q260 475 340 520 Q410 560 315 640" fill="none" stroke="#38bdf8" stroke-width="34" stroke-linecap="round" opacity="0.85"/>
+  <text x="320" y="585" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#bae6fd">ĐỒI QUẾ &amp; SUỐI NGÒI A</text>
+</svg>
