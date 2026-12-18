@@ -88,6 +88,14 @@ try {
       api.findPlacesForDish('Đồ ăn Bác Hằng').map((p) => p.id),
       ['quan-bac-hang'],
     );
+    assert.deepEqual(
+      api.findPlacesForDish('Xôi Bác Hằng').map((p) => p.id),
+      ['quan-bac-hang'],
+    );
+    assert.deepEqual(
+      api.findPlacesForDish('Bánh mì pate Bác Hằng').map((p) => p.id),
+      ['quan-bac-hang'],
+    );
 
     // Must not guess that a rice eatery ("cơm") sells every rice dish
     assert.deepEqual(api.findPlacesForDish('Cơm tấm'), []);
@@ -103,7 +111,7 @@ try {
 
     // Verify Mau A foods catalog coverage
     const mauAFoods = foods.filter((f) => api.hasPlaceForDish(f.name));
-    assert.equal(mauAFoods.length, 26);
+    assert.equal(mauAFoods.length, 28);
   });
 
   test('Google Maps and tel URLs follow accurate query formatting', () => {

@@ -1140,5 +1140,24 @@ export const foods:Food[]=[
   "image": 150,
   "art": "dishes/do-an-bac-hang.jpg",
   "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Xôi Bác Hằng",
+  "price": 8,
+  "sub": "Xôi 5k–10k • Đồ ăn sáng · Bác Hằng",
+  "quip": "Xôi sáng dẻo thơm nóng hổi chỉ 5k–10k, ăn sáng gọn nhẹ.",
+  "image": 151,
+  "art": "dishes/xoi-bac-hang.jpg",
+  "veg": true,
+  "mealTimes": ["morning"]
+},
+{
+  "name": "Bánh mì pate Bác Hằng",
+  "price": 10,
+  "sub": "Bánh mì pate 10k • Đồ ăn sáng · Bác Hằng",
+  "quip": "Bánh mì giòn rụm kẹp pate béo thơm chỉ 10k cho bữa sáng.",
+  "image": 152,
+  "art": "dishes/banh-mi-pate-bac-hang.jpg",
+  "mealTimes": ["morning"]
 }
 ].map((food): Food => ({ ...food, mealTimes: food.mealTimes as MealTime[] | undefined, rarity: priceRarity(food.price) }));

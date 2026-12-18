@@ -319,6 +319,8 @@ const englishNames: Record<number, string> = {
   148: 'Bac Hang 10k street snacks',
   149: 'Bac Hang sticky rice with pork',
   150: 'Bac Hang 30k full meal',
+  151: 'Bac Hang morning sticky rice (5k-10k)',
+  152: 'Bac Hang pate banh mi (10k)',
 };
 
 export function foodName(food: Food, language: Language) {
