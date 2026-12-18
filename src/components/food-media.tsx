@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Store } from 'lucide-react';
 import { getDishIcon } from '@/lib/dish-icons';
 import type { Food } from '@/lib/foods';
-import { copy, foodName, foodSubtitle, priceLabel, type Language } from '@/lib/i18n';
+import { copy, foodName, foodPriceLabel, foodSubtitle, type Language } from '@/lib/i18n';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -225,7 +225,8 @@ export const FoodCard = memo(function FoodCard({
   hasMauA?: boolean;
   onPreview?: (food: Food) => void;
 }) {
-  const mystery = !small && (blind || food.rarity === 4);
+  const veiledCatalog = small && Boolean(food.specialMeme);
+  const mystery = (!small && (blind || food.rarity === 4)) || veiledCatalog;
   const t = copy[language];
   const cardStyle = {
     '--rarity': TIER_COLORS[food.rarity],
@@ -236,18 +237,22 @@ export const FoodCard = memo(function FoodCard({
     return (
       <button
         type="button"
-        className="food-card small"
+        className={`food-card small ${veiledCatalog ? 'mystery-card' : ''}`}
         data-food-id={food.image}
         style={cardStyle}
         onClick={() => onPreview(food)}
-        aria-label={`${foodName(food, language)} — ${priceLabel(food.price, language, true)}`}
+        aria-label={
+          veiledCatalog
+            ? `${t.mystery} — ${foodPriceLabel(food, language, true)}`
+            : `${foodName(food, language)} — ${foodPriceLabel(food, language, true)}`
+        }
       >
         <div className="card-photo">
-          <FoodImage food={food} language={language} />
+          {veiledCatalog ? <MysteryArt language={language} /> : <FoodImage food={food} language={language} />}
         </div>
         <div className="card-copy">
-          <strong>{foodName(food, language)}</strong>
-          <span>{priceLabel(food.price, language, true)}</span>
+          <strong>{veiledCatalog ? (language === 'vi' ? 'Đồ ăn bí ẩn (Che lại)' : 'Mystery Dish (Hidden)') : foodName(food, language)}</strong>
+          <span>{foodPriceLabel(food, language, true)}</span>
           {hasMauA && (
             <em className="card-local-note">
               <Store size={10} aria-hidden="true" />
@@ -273,7 +278,7 @@ export const FoodCard = memo(function FoodCard({
         <strong>
           {food.rarity === 4 ? t.mystery : mystery ? t.tiers[food.rarity] : foodName(food, language)}
         </strong>
-        <span>{small ? priceLabel(food.price, language, true) : foodSubtitle(food, language)}</span>
+        <span>{small ? foodPriceLabel(food, language, true) : foodSubtitle(food, language)}</span>
       </div>
     </div>
   );

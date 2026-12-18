@@ -5,8 +5,8 @@ export type Language = 'vi' | 'en';
 export const copy = {
   vi: {
     tiers: ['Bình dân', 'Ngon lành', 'Xịn xò', 'Sang chảnh', 'Huyền thoại'],
-    pageTitle: 'Trưa nay ăn gì ở Mậu A?',
-    title: 'Trưa nay ăn gì ở Mậu A?',
+    pageTitle: 'Trưa / Tối nay ăn gì ở Mậu A?',
+    title: 'Trưa / Tối nay ăn gì ở Mậu A?',
     areaNote: 'Xã Mậu A, Lào Cai',
     caseLabel: 'Vòng quay chọn món ăn trưa ở Mậu A',
     soundOn: 'Âm thanh bật',
@@ -88,8 +88,8 @@ export const copy = {
   },
   en: {
     tiers: ['Everyday', 'Tasty', 'Treat', 'Splurge', 'Legendary'],
-    pageTitle: "What's for lunch in Mau A?",
-    title: "What's for lunch in Mau A?",
+    pageTitle: "What's for lunch & dinner in Mau A?",
+    title: "What's for lunch & dinner in Mau A?",
     areaNote: 'Mau A, Lao Cai',
     caseLabel: 'Lunch picker reel for Mau A',
     soundOn: 'Sound on',
@@ -327,6 +327,7 @@ const englishNames: Record<number, string> = {
   156: 'Chu Thang crispy seaweed (5k)',
   157: 'Chu Thang hot Milo (10k)',
   158: 'Chu Thang iced peach tea (10k)',
+  159: '1 Billion Gold-Plated Poop (Mystery)',
 };
 
 export function foodName(food: Food, language: Language) {
@@ -336,6 +337,12 @@ export function foodName(food: Food, language: Language) {
 export function foodSubtitle(food: Food, language: Language) {
   if (language === 'vi') return food.sub;
   return food.veg ? copy.en.vegetarianDish : copy.en.lunchDish;
+}
+
+export function foodPriceLabel(food: Pick<Food, 'price' | 'displayPriceVi' | 'displayPriceEn'>, language: Language, approximate = false) {
+  if (language === 'en' && food.displayPriceEn) return food.displayPriceEn;
+  if (language === 'vi' && food.displayPriceVi) return food.displayPriceVi;
+  return priceLabel(food.price, language, approximate);
 }
 
 export function priceLabel(thousands: number | string, language: Language, approximate = false) {

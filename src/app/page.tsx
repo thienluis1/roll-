@@ -13,6 +13,7 @@ import {
   Heart,
   KeyRound,
   Languages,
+  Laugh,
   Leaf,
   Lock,
   LogIn,
@@ -35,6 +36,7 @@ import { FoodCard, FoodThumb, TIER_COLORS } from '@/components/food-media';
 import { FoodScannerDialog } from '@/components/food-scanner-dialog';
 import { PlacesSection } from '@/components/places-section';
 import { HangoutPickerSection } from '@/components/hangout-picker';
+import { TonightChaosSection } from '@/components/tonight-chaos';
 import { CsgoMissionsDialog } from '@/components/csgo-missions-dialog';
 import { PreferencesPanel } from '@/components/preferences-panel';
 import { FoodPreviewDialog, TIER_ICONS, WinnerDialog } from '@/components/result-dialogs';
@@ -337,10 +339,18 @@ export default function Home() {
     [eligible, target, validTarget, tasteProfile],
   );
   const filteredMean = lunchSelector?.expectedPrice ?? 0;
-  const rarityOdds = useMemo(
-    () => computeRarityOdds(eligible, lunchSelector?.probabilities),
-    [eligible, lunchSelector],
+  const specialMemeDish = useMemo(
+    () => eligible.find((f) => Boolean(f.specialMeme)) ?? null,
+    [eligible],
   );
+  const SPECIAL_MEME_CHANCE = 0.28;
+  const rarityOdds = useMemo(() => {
+    const base = computeRarityOdds(eligible, lunchSelector?.probabilities);
+    if (!specialMemeDish || eligible.length <= 1) return base;
+    const scaled = base.map((v) => v * (1 - SPECIAL_MEME_CHANCE));
+    scaled[4] = Math.min(100, scaled[4] + SPECIAL_MEME_CHANCE * 100);
+    return scaled;
+  }, [eligible, lunchSelector, specialMemeDish]);
   const foodsByKey = useMemo(() => {
     const map = new Map<FoodKey, Food>();
     for (const f of population) map.set(foodKey(f), f);
@@ -479,7 +489,13 @@ export default function Home() {
       recentWinnersRef.current,
       result ? foodKey(result) : null,
     );
-    const winner = lunchSelector.choose(candidatePool.length ? candidatePool : eligible);
+    const canJackpotMeme =
+      specialMemeDish !== null &&
+      (!result || foodKey(result) !== foodKey(specialMemeDish));
+    const winner =
+      canJackpotMeme && Math.random() < SPECIAL_MEME_CHANCE
+        ? specialMemeDish
+        : lunchSelector.choose(candidatePool.length ? candidatePool : eligible);
     recentWinnersRef.current = recordRecentRoll(recentWinnersRef.current, foodKey(winner));
     saveRecentRolls(recentWinnersRef.current);
     const step = 254;
@@ -498,6 +514,8 @@ export default function Home() {
     );
     const last = items.length ? Math.max(...items.map((item) => item.id)) : center - 1;
     const recent: Food[] = [];
+    const memeTeaserSlotA = targetSlot - 6;
+    const memeTeaserSlotB = targetSlot + 1;
     for (let id = last + 1; id <= targetSlot + 4; id++) {
       const alternatives = positiveEligible.filter((food) => !recent.includes(food));
       const nonAdjacent =
@@ -507,9 +525,13 @@ export default function Home() {
       const food =
         id === targetSlot
           ? winner
-          : lunchSelector.choose(
-              alternatives.length ? alternatives : nonAdjacent.length ? nonAdjacent : eligible,
-            );
+          : specialMemeDish &&
+              winner !== specialMemeDish &&
+              (id === memeTeaserSlotA || id === memeTeaserSlotB)
+            ? specialMemeDish
+            : lunchSelector.choose(
+                alternatives.length ? alternatives : nonAdjacent.length ? nonAdjacent : eligible,
+              );
       items.push({ id, food });
       recent.push(food);
       if (recent.length > 8) recent.shift();
@@ -774,6 +796,14 @@ export default function Home() {
             >
               <Compass size={15} className="text-sky-300" aria-hidden="true" />
               <span>{language === 'vi' ? 'Đi chơi' : 'Hangout'}</span>
+            </a>
+            <a
+              href="#tonight-section"
+              className="header-control border-fuchsia-400/35 bg-fuchsia-500/15 text-fuchsia-200 hover:bg-fuchsia-500/25"
+              aria-label={language === 'vi' ? 'Tối nay làm gì & trêu ai' : "Tonight's chaos & memes"}
+            >
+              <Laugh size={15} className="text-fuchsia-300" aria-hidden="true" />
+              <span>{language === 'vi' ? 'Tối nay' : 'Tonight'}</span>
             </a>
             <button
               type="button"
@@ -1428,6 +1458,8 @@ export default function Home() {
         />
 
         <HangoutPickerSection language={language} reducedMotion={reducedMotion} />
+
+        <TonightChaosSection language={language} />
 
         <PlacesSection
           language={language}

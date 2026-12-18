@@ -1,44 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
   <defs>
-    <radialGradient id="sky" cx="50%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#3b1d5e"/>
-      <stop offset="55%" stop-color="#171332"/>
-      <stop offset="100%" stop-color="#070912"/>
+    <radialGradient id="sky" cx="50%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="48%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#060812"/>
     </radialGradient>
-    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#b45309"/>
-    </linearGradient>
-    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="goldRoof" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#fde047"/>
       <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="rgbGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#c084fc"/>
       <stop offset="100%" stop-color="#fb7185"/>
     </linearGradient>
+    <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.7"/></filter>
   </defs>
   <rect width="640" height="640" fill="url(#sky)"/>
-  <circle cx="515" cy="118" r="46" fill="#fef08a" opacity="0.9"/>
-  <circle cx="515" cy="118" r="78" fill="#f59e0b" opacity="0.16"/>
-  <g fill="#fff" opacity="0.7">
-    <circle cx="95" cy="95" r="2.5"/><circle cx="170" cy="70" r="2"/><circle cx="265" cy="105" r="3"/>
-    <circle cx="380" cy="80" r="2"/><circle cx="130" cy="160" r="2"/><circle cx="445" cy="168" r="2.5"/>
+  <!-- Aurora Glow & Stars -->
+  <ellipse cx="320" cy="185" rx="280" ry="90" fill="url(#rgbGlow)" opacity="0.16" filter="url(#bloom)"/>
+  <circle cx="520" cy="102" r="40" fill="#fef08a" opacity="0.94"/>
+  <g fill="#fff" opacity="0.72"><circle cx="88" cy="86" r="2.5"/><circle cx="176" cy="58" r="2"/><circle cx="288" cy="96" r="3"/><circle cx="404" cy="72" r="2"/><circle cx="136" cy="154" r="2"/></g>
+  <!-- Distant Trees & Ground -->
+  <path d="M0 445 Q120 385 240 425 T640 410 L640 640 L0 640 Z" fill="#090d1a"/>
+  <ellipse cx="320" cy="495" rx="260" ry="38" fill="#f59e0b" opacity="0.16" filter="url(#bloom)"/>
+  <!-- Luxury 2-Story Squad HQ Villa -->
+  <g filter="url(#shadow)">
+    <polygon points="94,274 320,136 546,274" fill="url(#goldRoof)" stroke="#fef08a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="136" y="274" width="368" height="212" rx="14" fill="#131632" stroke="#a78bfa" stroke-opacity="0.48" stroke-width="3.5"/>
+    <!-- Under-eave RGB LED Strip -->
+    <line x1="142" y1="280" x2="498" y2="280" stroke="url(#rgbGlow)" stroke-width="6" filter="url(#bloom)"/>
+    <!-- Panoramic RGB Gaming Windows -->
+    <rect x="166" y="308" width="108" height="82" rx="12" fill="#0284c7" stroke="#bae6fd" stroke-width="3"/>
+    <rect x="176" y="318" width="88" height="62" rx="7" fill="#38bdf8" opacity="0.72"/>
+    <rect x="366" y="308" width="108" height="82" rx="12" fill="#9333ea" stroke="#f3e8ff" stroke-width="3"/>
+    <rect x="376" y="318" width="88" height="62" rx="7" fill="#d8b4fe" opacity="0.72"/>
+    <!-- Golden Entrance Arch & Door -->
+    <rect x="290" y="352" width="60" height="134" rx="10" fill="url(#goldRoof)" stroke="#fef9c3" stroke-width="3"/>
+    <circle cx="338" cy="422" r="5.5" fill="#451a03"/>
+    <!-- Glowing Neon Sign -->
+    <rect x="158" y="210" width="324" height="48" rx="14" fill="#080a16" stroke="url(#goldRoof)" stroke-width="4" filter="url(#bloom)"/>
+    <text x="320" y="242" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="900" font-size="23" letter-spacing="3" fill="#fde047">NHÀ THENMENLY</text>
   </g>
-  <rect x="0" y="475" width="640" height="165" fill="#0c1020"/>
-  <ellipse cx="320" cy="495" rx="250" ry="34" fill="#f59e0b" opacity="0.14"/>
-  <!-- Modern Gaming Villa -->
-  <polygon points="110,275 320,150 530,275" fill="url(#roof)" stroke="#fde68a" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="148" y="275" width="344" height="205" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="4"/>
-  <!-- Glowing RGB Windows -->
-  <rect x="180" y="310" width="96" height="72" rx="10" fill="#38bdf8" fill-opacity="0.88" stroke="#e0f2fe" stroke-width="3"/>
-  <rect x="364" y="310" width="96" height="72" rx="10" fill="#c084fc" fill-opacity="0.88" stroke="#f3e8ff" stroke-width="3"/>
-  <rect x="292" y="362" width="56" height="118" rx="8" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/>
-  <circle cx="336" cy="422" r="5" fill="#451a03"/>
-  <!-- Crown & Neon Sign -->
-  <rect x="172" y="218" width="296" height="44" rx="12" fill="#090d1a" stroke="url(#neon)" stroke-width="4"/>
-  <text x="320" y="247" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="3" fill="#fde047">THENMENLY HQ</text>
-  <!-- Gamepad icon on porch -->
-  <g transform="translate(320 535)">
-    <rect x="-56" y="-22" width="112" height="44" rx="22" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
-    <path d="M-32 0 H-16 M-24 -8 V8" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="20" cy="-6" r="5" fill="#f43f5e"/><circle cx="32" cy="4" r="5" fill="#22c55e"/>
-  </g>
+  <!-- Bottom Neon Pill -->
+  <rect x="176" y="544" width="288" height="48" rx="24" fill="#131632" stroke="url(#rgbGlow)" stroke-width="2.5"/>
+  <text x="320" y="575" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="800" font-size="18" letter-spacing="2" fill="#e0f2fe">VIP SQUAD HQ · MẬU A</text>
 </svg>

@@ -1,27 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="48%" r="65%">
-      <stop offset="0%" stop-color="#132a21"/>
-      <stop offset="100%" stop-color="#090d12"/>
+    <radialGradient id="bg" cx="50%" cy="44%" r="70%">
+      <stop offset="0%" stop-color="#123225"/>
+      <stop offset="58%" stop-color="#0a1614"/>
+      <stop offset="100%" stop-color="#05080d"/>
     </radialGradient>
-    <linearGradient id="nori" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#166534"/>
-      <stop offset="100%" stop-color="#052e16"/>
+    <linearGradient id="noriA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="48%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
     </linearGradient>
+    <linearGradient id="noriB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#166534"/>
+      <stop offset="100%" stop-color="#031f16"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.72"/></filter>
   </defs>
   <rect width="640" height="640" fill="url(#bg)"/>
-  <ellipse cx="320" cy="480" rx="205" ry="44" fill="#000" opacity="0.55"/>
-  <path d="M135 330 Q320 410 505 330 Q490 475 320 475 Q150 475 135 330 Z" fill="#1e293b" stroke="#64748b" stroke-width="5"/>
-  <ellipse cx="320" cy="330" rx="185" ry="62" fill="#0f172a"/>
-  <g stroke="#22c55e" stroke-opacity="0.35" stroke-width="3">
-    <rect x="180" y="210" width="135" height="96" rx="10" fill="url(#nori)" transform="rotate(-14 248 258)"/>
-    <rect x="275" y="185" width="145" height="98" rx="10" fill="url(#nori)" transform="rotate(8 347 234)"/>
-    <rect x="220" y="248" width="155" height="95" rx="10" fill="url(#nori)" transform="rotate(-5 297 295)"/>
-    <rect x="330" y="238" width="135" height="92" rx="10" fill="url(#nori)" transform="rotate(16 397 284)"/>
+  <ellipse cx="320" cy="496" rx="220" ry="44" fill="#000" opacity="0.65"/>
+  <!-- Wooden Chopsticks behind bowl -->
+  <g transform="rotate(-12 320 185)" stroke="#78350f" stroke-width="2">
+    <polygon points="105,165 545,148 545,157 105,176" fill="#d97706"/>
+    <polygon points="105,192 545,175 545,184 105,203" fill="#b45309"/>
   </g>
-  <g fill="#fde68a">
-    <circle cx="255" cy="255" r="4"/><circle cx="290" cy="238" r="3.5"/><circle cx="332" cy="268" r="4"/>
-    <circle cx="378" cy="242" r="3.5"/><circle cx="395" cy="292" r="4"/><circle cx="268" cy="304" r="3.5"/>
-    <circle cx="315" cy="312" r="4"/><circle cx="356" cy="298" r="3.5"/>
+  <!-- Handcrafted Ceramic Bowl -->
+  <g filter="url(#shadow)">
+    <path d="M120 326 Q320 422 520 326 Q502 496 320 496 Q138 496 120 326 Z" fill="url(#bowl)" stroke="#64748b" stroke-opacity="0.5" stroke-width="4"/>
+    <ellipse cx="320" cy="326" rx="200" ry="68" fill="#0b1220" stroke="#94a3b8" stroke-opacity="0.42" stroke-width="4"/>
+    <!-- Crispy Layered Roasted Seaweed Sheets -->
+    <g stroke="#4ade80" stroke-opacity="0.32" stroke-width="2.5">
+      <path d="M158 292 Q215 215 312 232 L292 332 Q210 345 158 292 Z" fill="url(#noriA)"/>
+      <path d="M235 245 Q318 178 418 212 L390 322 Q295 330 235 245 Z" fill="url(#noriB)"/>
+      <path d="M342 238 Q425 202 486 276 L445 352 Q368 355 342 238 Z" fill="url(#noriA)"/>
+      <path d="M185 318 Q285 256 385 292 L362 375 Q245 385 185 318 Z" fill="url(#noriB)"/>
+      <path d="M292 298 Q388 262 465 322 L430 380 Q340 388 292 298 Z" fill="url(#noriA)"/>
+    </g>
+    <!-- Crisp Garlic Chips, Chili Flakes & Toasted White Sesame -->
+    <g fill="#fef08a">
+      <ellipse cx="268" cy="272" rx="11" ry="6" transform="rotate(-22 268 272)"/>
+      <ellipse cx="352" cy="252" rx="12" ry="6" transform="rotate(18 352 252)"/>
+      <ellipse cx="398" cy="312" rx="10" ry="5" transform="rotate(-12 398 312)"/>
+      <ellipse cx="294" cy="336" rx="11" ry="6" transform="rotate(15 294 336)"/>
+    </g>
+    <g fill="#fef9c3" opacity="0.92">
+      <circle cx="222" cy="296" r="3.5"/><circle cx="252" cy="260" r="3"/><circle cx="306" cy="246" r="3.5"/>
+      <circle cx="335" cy="290" r="3"/><circle cx="378" cy="276" r="3.5"/><circle cx="424" cy="294" r="3"/>
+      <circle cx="265" cy="326" r="3"/><circle cx="348" cy="342" r="3.5"/><circle cx="408" cy="344" r="3"/>
+    </g>
+    <g fill="#ef4444" opacity="0.88">
+      <rect x="284" y="294" width="8" height="5" rx="2" transform="rotate(28 284 294)"/>
+      <rect x="366" y="308" width="9" height="5" rx="2" transform="rotate(-35 366 308)"/>
+      <rect x="322" y="268" width="7" height="4" rx="2" transform="rotate(14 322 268)"/>
+    </g>
   </g>
 </svg>

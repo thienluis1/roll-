@@ -19,9 +19,9 @@ import {
   X,
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { FoodImage, TIER_COLORS } from '@/components/food-media';
+import { FoodImage, MysteryArt, TIER_COLORS } from '@/components/food-media';
 import type { Food } from '@/lib/foods';
-import { copy, foodName, foodSubtitle, priceLabel, type Language } from '@/lib/i18n';
+import { copy, foodName, foodPriceLabel, foodSubtitle, type Language } from '@/lib/i18n';
 import { dishSearchUrl, phoneHref, placeDirectionsUrl, type Place } from '@/lib/places';
 import { classifyFoodBranches, TASTE_BRANCHES } from '@/lib/taste-profile';
 
@@ -184,7 +184,7 @@ export function WinnerDialog({
                 </span>
               </DialogTitle>
               <DialogDescription className="winner-description">
-                {t.referencePrice} · {priceLabel(food.price, language, true)} {t.perPerson}
+                {t.referencePrice} · {foodPriceLabel(food, language, true)} {food.specialMeme ? '' : t.perPerson}
               </DialogDescription>
             </div>
 
@@ -283,9 +283,20 @@ export function FoodPreviewDialog({
             <div className="winner-header">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <DialogTitle className="winner-title">{foodName(food, language)}</DialogTitle>
+                  <DialogTitle className="winner-title">
+                    {food.specialMeme
+                      ? language === 'vi'
+                        ? 'Đồ ăn bí ẩn (1 Tỷ · Che lại)'
+                        : 'Hidden Mystery Dish (1 Billion)'
+                      : foodName(food, language)}
+                  </DialogTitle>
                   <DialogDescription className="winner-description">
-                    {priceLabel(food.price, language, true)} {t.perPerson} · {foodSubtitle(food, language)}
+                    {foodPriceLabel(food, language, true)} {food.specialMeme ? '' : t.perPerson} ·{' '}
+                    {food.specialMeme
+                      ? language === 'vi'
+                        ? 'Quay hòm CS:GO để mở khóa bí mật 1 Tỷ!'
+                        : 'Open a CS:GO case to reveal this 1B mystery!'
+                      : foodSubtitle(food, language)}
                   </DialogDescription>
                 </div>
                 <button
@@ -302,7 +313,7 @@ export function FoodPreviewDialog({
               className="winner-art card-photo"
               style={{ '--rarity': TIER_COLORS[food.rarity] } as CSSProperties}
             >
-              <FoodImage food={food} language={language} eager />
+              {food.specialMeme ? <MysteryArt language={language} /> : <FoodImage food={food} language={language} eager />}
             </div>
             <FoodBranchesRow food={food} language={language} />
             <PlaceSuggestions places={places} language={language} showEmpty={false} />

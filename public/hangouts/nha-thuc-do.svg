@@ -1,33 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
   <defs>
-    <radialGradient id="sky" cx="50%" cy="32%" r="72%">
+    <radialGradient id="sky" cx="50%" cy="30%" r="74%">
       <stop offset="0%" stop-color="#1e3a8a"/>
-      <stop offset="55%" stop-color="#17203d"/>
-      <stop offset="100%" stop-color="#070a14"/>
+      <stop offset="55%" stop-color="#151e3b"/>
+      <stop offset="100%" stop-color="#060913"/>
     </radialGradient>
-    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#2563eb"/>
+    <linearGradient id="blueRoof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
     </linearGradient>
+    <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.72"/></filter>
   </defs>
   <rect width="640" height="640" fill="url(#sky)"/>
-  <circle cx="320" cy="112" r="40" fill="#dbeafe" opacity="0.9"/>
-  <circle cx="320" cy="112" r="76" fill="#3b82f6" opacity="0.18"/>
-  <rect x="0" y="478" width="640" height="162" fill="#090e1c"/>
-  <!-- House -->
-  <polygon points="108,284 320,164 532,284" fill="url(#roof)" stroke="#bfdbfe" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="144" y="284" width="352" height="198" rx="10" fill="#172554" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="4"/>
-  <!-- Neon Music Patio Windows -->
-  <rect x="176" y="320" width="92" height="68" rx="10" fill="#f472b6" fill-opacity="0.82" stroke="#fbcfe8" stroke-width="3"/>
-  <rect x="372" y="320" width="92" height="68" rx="10" fill="#60a5fa" fill-opacity="0.88" stroke="#dbeafe" stroke-width="3"/>
-  <rect x="290" y="362" width="60" height="120" rx="8" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/>
-  <!-- Sign -->
-  <rect x="178" y="220" width="284" height="44" rx="12" fill="#0b132b" stroke="#60a5fa" stroke-width="4"/>
-  <text x="320" y="249" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="2" fill="#bfdbfe">NHÀ THỨC ĐƠ</text>
-  <!-- Speaker / Music notes -->
-  <g fill="#f472b6" opacity="0.85">
-    <circle cx="245" cy="532" r="10"/><rect x="252" y="494" width="5" height="38"/>
-    <circle cx="385" cy="532" r="10"/><rect x="392" y="494" width="5" height="38"/>
-    <path d="M252 494 L397 494" stroke="#f472b6" stroke-width="5"/>
+  <circle cx="320" cy="108" r="42" fill="#dbeafe" opacity="0.92"/>
+  <circle cx="320" cy="108" r="90" fill="#3b82f6" opacity="0.22"/>
+  <rect x="0" y="476" width="640" height="164" fill="#080d1a"/>
+  <g filter="url(#shadow)">
+    <polygon points="100,280 320,152 540,280" fill="url(#blueRoof)" stroke="#bfdbfe" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="140" y="280" width="360" height="202" rx="14" fill="#131f47" stroke="#60a5fa" stroke-opacity="0.52" stroke-width="3.5"/>
+    <!-- Sound-Reactive Neon Windows -->
+    <rect x="172" y="316" width="98" height="72" rx="12" fill="#ec4899" fill-opacity="0.82" stroke="#fbcfe8" stroke-width="3"/>
+    <rect x="370" y="316" width="98" height="72" rx="12" fill="#38bdf8" fill-opacity="0.85" stroke="#dbeafe" stroke-width="3"/>
+    <rect x="290" y="356" width="60" height="126" rx="10" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/>
+    <!-- Signboard -->
+    <rect x="166" y="216" width="308" height="48" rx="14" fill="#091026" stroke="#60a5fa" stroke-width="4" filter="url(#bloom)"/>
+    <text x="320" y="248" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="900" font-size="23" letter-spacing="2.5" fill="#bfdbfe">NHÀ THỨC ĐƠ</text>
   </g>
+  <!-- Neon Equalizer Bars on Porch -->
+  <g fill="#f472b6" filter="url(#bloom)">
+    <rect x="220" y="514" width="14" height="26" rx="4"/><rect x="244" y="498" width="14" height="42" rx="4"/>
+    <rect x="268" y="506" width="14" height="34" rx="4"/><rect x="358" y="506" width="14" height="34" rx="4"/>
+    <rect x="382" y="498" width="14" height="42" rx="4"/><rect x="406" y="514" width="14" height="26" rx="4"/>
+  </g>
+  <text x="320" y="580" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="800" font-size="18" letter-spacing="2" fill="#93c5fd">PARTY &amp; MUSIC · MẬU A</text>
 </svg>

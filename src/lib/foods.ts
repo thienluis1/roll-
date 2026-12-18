@@ -1,6 +1,6 @@
 import { priceRarity } from './case-mechanics';
 export type MealTime = 'morning' | 'lunch' | 'afternoon' | 'dinner';
-export type Food={customId?:string;name:string;sub:string;price:number;rarity:number;image:number;veg?:boolean;quip:string;art?:string;mealTimes?:MealTime[]};
+export type Food={customId?:string;name:string;sub:string;price:number;rarity:number;image:number;veg?:boolean;quip:string;art?:string;mealTimes?:MealTime[];displayPriceVi?:string;displayPriceEn?:string;specialMeme?:boolean};
 // Approximate lunch portion prices in thousands of VND, not restaurant quotes.
 export const foods:Food[]=[
   {
@@ -1218,5 +1218,21 @@ export const foods:Food[]=[
   "art": "dishes/tra-dao-chu-thang.jpg",
   "veg": true,
   "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
+},
+{
+  "name": "Cứt Dát Vàng 1 Tỷ",
+  "price": 50,
+  "displayPriceVi": "1.000.000.000đ (1 Tỷ)",
+  "displayPriceEn": "₫1,000,000,000 (1 Billion)",
+  "sub": "Đồ ăn bí ẩn dát vàng 24K • Giới hạn Huyền thoại",
+  "quip": "Chúc mừng đại gia quay trúng siêu phẩm 1 Tỷ Cứt Dát Vàng 24K! Ăn xong lên thẳng thiên đường meme.",
+  "image": 159,
+  "art": "dishes/cut-dat-vang.svg",
+  "specialMeme": true,
+  "mealTimes": ["morning", "lunch", "afternoon", "dinner"]
 }
-].map((food): Food => ({ ...food, mealTimes: food.mealTimes as MealTime[] | undefined, rarity: priceRarity(food.price) }));
+].map((food): Food => ({
+  ...food,
+  mealTimes: food.mealTimes as MealTime[] | undefined,
+  rarity: food.specialMeme ? 4 : priceRarity(food.price),
+}));

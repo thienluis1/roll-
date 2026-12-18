@@ -36,6 +36,8 @@ try {
       'nha-tang-do': '21.87393313778434, 104.70425722082037',
       'nha-tam-do': '21.871195734975547, 104.70258227740986',
       'nha-thuc-do': '21.870491755634806, 104.70486369903257',
+      'khu-do-thi-mau-a': '21.869786840449866, 104.68910164089563',
+      'cong-vien-lam-lang': '21.87859183735238, 104.69009216866924',
     };
     for (const [id, coords] of Object.entries(expectedCoords)) {
       const spot = api.HANGOUT_SPOTS.find((s) => s.id === id);

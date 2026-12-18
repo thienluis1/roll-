@@ -1,20 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="46%" r="65%">
-      <stop offset="0%" stop-color="#312018"/>
-      <stop offset="100%" stop-color="#0b0d14"/>
+    <radialGradient id="bg" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#3e2418"/>
+      <stop offset="58%" stop-color="#18100d"/>
+      <stop offset="100%" stop-color="#07090f"/>
     </radialGradient>
-    <linearGradient id="mug" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="mugBody" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#334155"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
     </linearGradient>
+    <radialGradient id="cocoa" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#8b4d2a"/>
+      <stop offset="55%" stop-color="#532a14"/>
+      <stop offset="100%" stop-color="#2c1408"/>
+    </radialGradient>
+    <filter id="steamBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.72"/></filter>
   </defs>
   <rect width="640" height="640" fill="url(#bg)"/>
-  <ellipse cx="310" cy="520" rx="175" ry="34" fill="#000" opacity="0.55"/>
-  <path d="M435 280 C515 280 515 415 425 415" fill="none" stroke="#334155" stroke-width="26" stroke-linecap="round"/>
-  <path d="M180 240 L440 240 L422 465 Q416 508 310 508 Q204 508 198 465 Z" fill="url(#mug)" stroke="#64748b" stroke-opacity="0.45" stroke-width="5"/>
-  <ellipse cx="310" cy="240" rx="130" ry="36" fill="#4e2914" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="4"/>
-  <ellipse cx="310" cy="242" rx="112" ry="26" fill="#6d3b1e"/>
-  <ellipse cx="285" cy="238" rx="46" ry="12" fill="#d6b28f" opacity="0.45"/>
-  <path d="M250 185 Q235 145 258 110 M310 175 Q295 130 320 92 M368 188 Q352 145 376 112" stroke="#e2e8f0" stroke-opacity="0.38" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- Cozy wooden saucer & table -->
+  <rect x="0" y="476" width="640" height="164" fill="#100b0a"/>
+  <ellipse cx="315" cy="516" rx="205" ry="44" fill="#451a03" stroke="#92400e" stroke-width="4" filter="url(#shadow)"/>
+  <ellipse cx="315" cy="512" rx="164" ry="30" fill="#291206"/>
+  <!-- Brass Stirring Spoon on saucer -->
+  <path d="M405 524 L505 544" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="516" cy="547" rx="18" ry="10" fill="#fbbf24" transform="rotate(14 516 547)"/>
+  <!-- Rising Warm Steam Ribbons -->
+  <g stroke="#fde68a" stroke-opacity="0.34" stroke-width="14" fill="none" stroke-linecap="round" filter="url(#steamBlur)">
+    <path d="M245 210 Q218 152 252 96 Q275 60 250 38"/>
+    <path d="M312 195 Q286 132 325 76 Q348 45 322 25"/>
+    <path d="M378 212 Q354 156 388 102"/>
+  </g>
+  <!-- Ceramic Mug -->
+  <g filter="url(#shadow)">
+    <path d="M432 288 C518 288 518 424 422 424" fill="none" stroke="#334155" stroke-width="28" stroke-linecap="round"/>
+    <path d="M432 288 C518 288 518 424 422 424" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+    <path d="M174 252 L446 252 L426 468 Q418 514 310 514 Q202 514 194 468 Z" fill="url(#mugBody)" stroke="#64748b" stroke-opacity="0.55" stroke-width="4"/>
+    <!-- Rim Light Highlight on Mug -->
+    <path d="M196 285 L212 465" stroke="#ffffff" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
+    <!-- Hot Milo Surface + Foam Art -->
+    <ellipse cx="310" cy="252" rx="136" ry="38" fill="#475569"/>
+    <ellipse cx="310" cy="254" rx="124" ry="31" fill="url(#cocoa)"/>
+    <path d="M238 254 Q285 234 335 256 T392 250" fill="none" stroke="#fde68a" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+    <!-- Melting Mini Marshmallows & Cocoa Dust -->
+    <g fill="#fffbeb" stroke="#e2e8f0" stroke-width="1.5">
+      <rect x="256" y="236" width="28" height="20" rx="8" transform="rotate(-12 270 246)"/>
+      <rect x="302" y="242" width="30" height="20" rx="8" transform="rotate(10 317 252)"/>
+      <rect x="346" y="235" width="26" height="19" rx="7" transform="rotate(-8 359 244)"/>
+    </g>
+  </g>
 </svg>
