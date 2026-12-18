@@ -121,7 +121,11 @@ async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, { credentials: 'include', ...init });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = new Error(data.error || `Request failed (${res.status})`) as Error & {
+    const fallbackMsg =
+      res.status === 404
+        ? 'Máy chủ API (tài khoản & Quét AI) chưa được kết nối trên bản web tĩnh này.'
+        : `Request failed (${res.status})`;
+    const err = new Error(data.error || fallbackMsg) as Error & {
       status?: number;
       code?: string;
     };
